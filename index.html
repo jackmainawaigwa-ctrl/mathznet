@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101b35">
+<title>Mathz — Make maths your superpower</title>
+<style>
+:root{--bg:#f5f7fc;--ink:#17233f;--muted:#71809d;--navy:#101b35;--purple:#7257e8;--cyan:#35c7c2;--yellow:#ffca58;--green:#24b879;--line:#e7ebf4;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:var(--navy);color:white;padding:17px max(18px,calc((100% - 1080px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:5}
+.logo{font-size:25px;font-weight:900;letter-spacing:-1px}.logo span{color:var(--yellow)}.topstats{display:flex;gap:9px}.pill{background:#243250;padding:8px 12px;border-radius:30px;font-weight:800;font-size:13px}
+main{max-width:1080px;margin:auto;padding:24px 18px 90px}.hero{background:linear-gradient(120deg,#7257e8,#4d75dc);color:white;border-radius:24px;padding:25px;display:flex;justify-content:space-between;align-items:center;gap:15px;box-shadow:0 12px 30px #5d62c329}
+.hero h1{font-size:clamp(25px,5vw,38px);line-height:1.08;margin:0 0 9px}.hero p{margin:0;color:#eeedff}.hero .mascot{font-size:65px;filter:drop-shadow(0 8px 4px #3333)}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:26px 2px 13px}.sectionhead h2{margin:0;font-size:20px}.sub{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:1.5fr 1fr;gap:15px}.panel{background:white;border:1px solid var(--line);border-radius:19px;padding:18px;box-shadow:0 4px 18px #1b2b4a08}
+.gradebar{display:flex;gap:8px;flex-wrap:wrap}.gradebtn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:13px;padding:10px 15px;font-weight:800;cursor:pointer}.gradebtn.active{background:var(--navy);color:white;border-color:var(--navy)}
+.progressline{height:10px;background:#edf0f7;border-radius:20px;overflow:hidden;margin:10px 0}.progressline i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--purple));width:0%;border-radius:20px;transition:.3s}
+.path{display:grid;gap:11px}.lesson{display:flex;align-items:center;gap:13px;padding:13px;border:1px solid var(--line);border-radius:16px;background:#fff;cursor:pointer;text-align:left;width:100%;color:inherit}.lesson:hover{border-color:#b8acf8;transform:translateY(-1px)}.lesson.locked{opacity:.55}.bubble{width:47px;height:47px;flex:0 0 47px;border-radius:15px;background:#eeeaff;color:var(--purple);display:grid;place-items:center;font-size:21px;font-weight:900}.lesson.done .bubble{background:#e2f8ef;color:#159e69}.lesson strong{display:block}.lesson small{color:var(--muted)}.lesson .arrow{margin-left:auto;font-size:20px;color:#9aa5bb}
+.statsgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#f7f8fd;border-radius:15px;padding:13px}.stat b{font-size:24px;display:block}.stat span{font-size:12px;color:var(--muted)}
+button{font:inherit}.primary{background:var(--purple);color:white;border:0;border-radius:13px;padding:12px 17px;font-weight:850;cursor:pointer}.secondary{background:#f0edff;color:#5d48ce;border:0;border-radius:12px;padding:10px 14px;font-weight:800;cursor:pointer}
+footer{text-align:center;color:var(--muted);font-size:12px;margin:25px 0 0}
+.modal{position:fixed;inset:0;background:#0b142acc;display:none;align-items:center;justify-content:center;padding:16px;z-index:10}.modal.show{display:flex}.dialog{background:#fff;border-radius:23px;width:min(560px,100%);max-height:90vh;overflow:auto;padding:23px;box-shadow:0 20px 60px #0004}.dialog h2{margin:0 0 8px}.question{font-size:19px;font-weight:800;margin:20px 0}.answers{display:grid;gap:9px}.answer{padding:13px;border:1px solid var(--line);background:#fff;border-radius:12px;text-align:left;cursor:pointer}.answer.selected{border:2px solid var(--purple);background:#f4f1ff}.feedback{padding:12px;border-radius:12px;margin-top:12px;display:none}.feedback.good{display:block;background:#e7f8ef;color:#137a50}.feedback.bad{display:block;background:#fff1e8;color:#9c4d1c}.modalactions{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+/* High-contrast lesson window: keep all quiz text crisp and readable. */
+.dialog{color:#17233f !important;opacity:1 !important;filter:none !important;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.dialog h2,.dialog p,.dialog strong,.dialog .question,.dialog .answer{color:#17233f !important;opacity:1 !important}
+.dialog .sub{color:#52617b !important;opacity:1 !important}
+.dialog .answer{font-size:16px;font-weight:650;line-height:1.45;background:#fff !important;border:1px solid #cbd3e2 !important}
+.dialog .answer.selected{background:#f1edff !important;border:2px solid #7257e8 !important}
+.dialog .primary{color:#fff !important}
+.dialog .secondary{color:#4935b3 !important}
+.dialog .feedback.good{color:#126b49 !important}.dialog .feedback.bad{color:#914316 !important}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.hero{padding:21px}.hero .mascot{font-size:48px}.topstats .pill{padding:7px 9px;font-size:12px}}
+</style></head>
+<body>
+<header><div class="logo">Math<span>z</span> ✦</div><div class="topstats"><div class="pill">🔥 <span id="streak">0</span> day streak</div><div class="pill">⭐ <span id="xp">0</span> XP</div></div></header>
+<main>
+<section class="hero"><div><h1>Small steps.<br>Big maths energy.</h1><p>Your Kenyan Junior School maths journey starts here.</p></div><div class="mascot">🦉</div></section>
+<div class="sectionhead"><h2>Your learning path</h2><span class="sub">Choose your grade</span></div>
+<div class="gradebar" id="grades"><button class="gradebtn active" data-grade="7">Grade 7</button><button class="gradebtn" data-grade="8">Grade 8</button><button class="gradebtn" data-grade="9">Grade 9</button></div>
+<div class="grid" style="margin-top:15px">
+<section class="panel"><div class="sectionhead" style="margin:0 0 5px"><h2 id="gradeTitle">Grade 7</h2><span class="sub" id="completed">0 / 4 complete</span></div><div class="progressline"><i id="gradeProgress"></i></div><p class="sub">Complete lessons to earn XP and build your maths skills.</p><div class="path" id="lessonPath"></div></section>
+<aside class="panel"><div class="sectionhead" style="margin:0 0 13px"><h2>Your stats</h2><span>📊</span></div><div class="statsgrid"><div class="stat"><b id="statLessons">0</b><span>Lessons completed</span></div><div class="stat"><b id="statAccuracy">—</b><span>Quiz accuracy</span></div><div class="stat"><b id="statBest">0</b><span>Best streak</span></div><div class="stat"><b id="statLevel">1</b><span>Mathz level</span></div></div><div class="sectionhead"><h2>Daily goal</h2><span class="sub">1 lesson</span></div><div class="progressline"><i id="dailyProgress"></i></div><p class="sub" id="dailyText">Complete one lesson today to keep your streak alive.</p><button class="secondary" onclick="resetNotice()">How progress works</button></aside>
+</div>
+<footer>Made for Kenyan learners • Your progress is saved on this device.</footer>
+</main>
+<div class="modal" id="modal"><div class="dialog" id="dialog"></div></div>
+<script>
+const courses={
+7:[
+{title:"Whole numbers & operations",icon:"🔢",desc:"Place value, factors and multiples.",q:"What is the HCF of 12 and 18?",a:["3","6","9","12"],correct:1,explain:"The factors common to 12 and 18 are 1, 2, 3 and 6. The highest is 6."},
+{title:"Fractions & decimals",icon:"🍕",desc:"Work with parts, fractions and decimals.",q:"What is 1/2 + 1/4?",a:["2/6","3/4","1/6","1"],correct:1,explain:"Convert 1/2 to 2/4. Then 2/4 + 1/4 = 3/4."},
+{title:"Algebra basics",icon:"🔤",desc:"Use letters to represent numbers.",q:"If x = 4, what is 3x + 2?",a:["10","12","14","16"],correct:2,explain:"Substitute x = 4: 3 × 4 + 2 = 14."},
+{title:"Geometry & measurement",icon:"📐",desc:"Angles, shapes and measuring length.",q:"What is the sum of angles in a triangle?",a:["90°","180°","270°","360°"],correct:1,explain:"The interior angles of every triangle add up to 180°."}
+],
+8:[
+{title:"Ratio & proportion",icon:"⚖️",desc:"Compare quantities and scale recipes.",q:"Simplify the ratio 12:18.",a:["2:3","3:2","6:9","4:5"],correct:0,explain:"Divide both terms by 6 to get 2:3."},
+{title:"Percentages",icon:"💯",desc:"Find percentages in everyday situations.",q:"What is 20% of KSh 500?",a:["KSh 20","KSh 50","KSh 100","KSh 200"],correct:2,explain:"20/100 × 500 = KSh 100."},
+{title:"Linear expressions",icon:"🧩",desc:"Simplify expressions and collect like terms.",q:"Simplify 4a + 3a − 2.",a:["7a − 2","7a + 2","a − 2","12a"],correct:0,explain:"4a and 3a are like terms, so 4a + 3a = 7a."},
+{title:"Data & statistics",icon:"📊",desc:"Read data and calculate averages.",q:"Find the mean of 2, 4 and 6.",a:["3","4","5","6"],correct:1,explain:"Mean = (2 + 4 + 6) ÷ 3 = 4."}
+],
+9:[
+{title:"Number patterns",icon:"🔁",desc:"Explore sequences and rules.",q:"What is the next number: 3, 6, 9, 12, …?",a:["13","14","15","18"],correct:2,explain:"Add 3 each time. The next number is 15."},
+{title:"Equations",icon:"🧮",desc:"Solve simple linear equations.",q:"Solve: x + 7 = 15.",a:["6","7","8","9"],correct:2,explain:"Subtract 7 from both sides: x = 8."},
+{title:"Geometry & transformations",icon:"🔷",desc:"Explore properties and movement of shapes.",q:"A quarter-turn is how many degrees?",a:["45°","90°","180°","360°"],correct:1,explain:"A quarter of a full 360° turn is 90°."},
+{title:"Probability",icon:"🎯",desc:"Describe the chance of an event.",q:"A fair coin is tossed. What is the chance of heads?",a:["0","1/4","1/2","1"],correct:2,explain:"There are two equally likely outcomes, so P(heads) = 1/2."}
+]};
+let grade=7,selected=-1,answered=false,chosen=-1;
+let data=JSON.parse(localStorage.getItem("mathzData")||'{"done":[],"xp":0,"streak":0,"best":0,"last":"","attempts":0,"correct":0}');
+const today=()=>new Date().toLocaleDateString('en-CA');
+function save(){localStorage.setItem("mathzData",JSON.stringify(data))}
+function updateStreak(){let t=today();if(data.last!==t){let y=new Date();y.setDate(y.getDate()-1);let yesterday=y.toLocaleDateString('en-CA');data.streak=data.last===yesterday?data.streak+1:1;data.last=t;data.best=Math.max(data.best,data.streak);save()}}
+function render(){
+document.getElementById("streak").textContent=data.streak;document.getElementById("xp").textContent=data.xp;
+document.getElementById("statLessons").textContent=data.done.length;document.getElementById("statAccuracy").textContent=data.attempts?Math.round(data.correct/data.attempts*100)+"%":"—";document.getElementById("statBest").textContent=data.best;document.getElementById("statLevel").textContent=1+Math.floor(data.xp/100);
+let list=courses[grade],count=list.filter((_,i)=>data.done.includes(grade+"-"+i)).length;
+document.getElementById("gradeTitle").textContent="Grade "+grade;document.getElementById("completed").textContent=count+" / "+list.length+" complete";document.getElementById("gradeProgress").style.width=(count/list.length*100)+"%";
+document.getElementById("lessonPath").innerHTML=list.map((l,i)=>{let done=data.done.includes(grade+"-"+i);return `<button class="lesson ${done?'done':''}" onclick="openLesson(${i})"><div class="bubble">${done?'✓':l.icon}</div><div><strong>${l.title}</strong><small>${done?'Completed • revise anytime':l.desc}</small></div><span class="arrow">›</span></button>`}).join("");
+let doneToday=data.last===today()&&data.doneToday===today();document.getElementById("dailyProgress").style.width=doneToday?"100%":"0%";document.getElementById("dailyText").textContent=doneToday?"Daily goal complete. Great work!":"Complete one lesson today to keep your streak alive.";
+document.querySelectorAll(".gradebtn").forEach(b=>b.classList.toggle("active",+b.dataset.grade===grade));
+}
+function openLesson(i){selected=i;answered=false;chosen=-1;let l=courses[grade][i];document.getElementById("dialog").innerHTML=`<div class="sub">GRADE ${grade} • MINI LESSON</div><h2>${l.icon} ${l.title}</h2><p>${l.desc}</p><div style="background:#f3f5fb;padding:14px;border-radius:13px"><b>Quick tip</b><p style="margin-bottom:0">Read the question carefully. Think about the method, then choose your answer. After you answer, Mathz will explain it.</p></div><div class="question">${l.q}</div><div class="answers">${l.a.map((a,j)=>`<button class="answer" id="ans${j}" onclick="choose(${j})">${String.fromCharCode(65+j)}. ${a}</button>`).join("")}</div><div id="feedback" class="feedback"></div><div class="modalactions"><button class="secondary" onclick="closeModal()">Close</button><button class="primary" id="checkBtn" onclick="checkAnswer()">Check answer</button></div>`;document.getElementById("modal").classList.add("show")}
+function choose(j){if(answered)return;chosen=j;document.querySelectorAll(".answer").forEach((b,k)=>b.classList.toggle("selected",k===j))}
+function checkAnswer(){if(answered){closeModal();return}if(chosen<0){document.getElementById("feedback").className="feedback bad";document.getElementById("feedback").textContent="Choose an answer first.";return}
+answered=true;let l=courses[grade][selected],good=chosen===l.correct;data.attempts++;if(good){data.correct++;let key=grade+"-"+selected;if(!data.done.includes(key)){data.done.push(key);data.xp+=20}data.doneToday=today();updateStreak();}save();
+document.querySelectorAll(".answer").forEach((b,k)=>{b.disabled=true;if(k===l.correct)b.style.borderColor="#24b879";if(k===chosen&&!good)b.style.borderColor="#e18a53"});
+let f=document.getElementById("feedback");f.className="feedback "+(good?"good":"bad");f.innerHTML=(good?"✨ Correct! +20 XP":"Not quite — keep practising.")+"<br>"+l.explain;document.getElementById("checkBtn").textContent="Continue";render()}
+function closeModal(){document.getElementById("modal").classList.remove("show")}
+document.querySelectorAll(".gradebtn").forEach(b=>b.addEventListener("click",()=>{grade=+b.dataset.grade;render()}));
+function resetNotice(){document.getElementById("dialog").innerHTML=`<h2>How Mathz tracks you</h2><p>• Finish a lesson to earn 20 XP (first completion only).<br>• Your streak counts days when you complete at least one lesson.<br>• Your quiz accuracy is based on all answers submitted.<br>• Progress is saved in this browser on this device.</p><p class="sub">This is an early learning version. Keep practising and we can add more KICD strands, more questions and revision tests.</p><button class="primary" onclick="closeModal()">Got it</button>`;document.getElementById("modal").classList.add("show")}
+render();
+</script></body></html>
